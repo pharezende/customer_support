@@ -1,0 +1,13 @@
+[project]
+name = "my-agent"
+version = "0.1.0"
+description = "A LangGraph agent project"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "langchain-openrouter>=0.2.6",
+    "ipykernel>=6.29.0"           # for the notebooks/ folder
+]
