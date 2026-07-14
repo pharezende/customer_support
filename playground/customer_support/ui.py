@@ -75,9 +75,18 @@ with gr.Blocks(title="Customer Support Agent") as demo:
     session = gr.State(None)
 
     chatbot = gr.Chatbot(
+        value=[
+            {
+                "role": "assistant",
+                "content": (
+                    "Welcome! I can help you check your order status. "
+                    "Please describe your request."
+                ),
+            }
+        ],
         label="Customer Support",
     )
-
+    
     textbox = gr.Textbox(
         placeholder="Ask about your order...",
         label="Message",
