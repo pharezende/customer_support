@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Customer support",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "customer_support.main",
+      "cwd": "${workspaceFolder}/playground",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
