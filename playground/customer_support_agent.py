@@ -21,12 +21,30 @@ load_dotenv(override=True)
 # ----- Define Tools -----
 @tool
 def get_order(order_id: str) -> str:
-    """Get information of the order by order id"""
+    """Retrieve the current status and details of an order by its ID."""
     fake_data = {
-        "1": "car, Toyota",
-        "2": "tv, LG",
+        "1": {
+            "product": "Toyota car",
+            "status": "Shipped",
+            "estimated_delivery": "July 18, 2026",
+        },
+        "2": {
+            "product": "LG television",
+            "status": "Processing",
+            "estimated_delivery": "July 22, 2026",
+        },
     }
-    return fake_data.get(order_id, f"No data available for {order_id}")
+
+    order = fake_data.get(order_id)
+
+    if order is None:
+        return f"No data available for order {order_id}"
+
+    return (
+        f"Product: {order['product']}; "
+        f"status: {order['status']}; "
+        f"estimated delivery: {order['estimated_delivery']}."
+    )
 
 tools = [get_order]
 
@@ -42,14 +60,14 @@ llm_with_tools = llm.bind_tools(tools)
 # Nodes
 def classify_operation(state: State) -> State:
     last_message = [state["messages"][-1].content]
-    human_instruction = HumanMessage(
+    system_instruction = SystemMessage(
         content=("Determine whether the request is about an order status, a refund, a product question, or an unsupported topic."
         "The output should be: order, refund, product or unsupported.")
     )
-    result = llm.invoke(last_message + [human_instruction])
+    result = llm.invoke([system_instruction] + last_message)
     return {"content": result.content.strip().lower()}
 
-def route_by_operation(state: State) -> State:
+def route_by_operation(state: State) -> Literal["order"]:
     if state["content"] == "order":
         return "order"
     elif state["content"] == "refund":
@@ -65,22 +83,20 @@ def handle_order(state: State) -> State:
         "If an order ID is present, call the get_order tool using that ID and return the order information directly." 
         "If ID is not present, return exactly not found in the message content and nothing else. Do not invent an order ID.")
     )
-    result = llm_with_tools.invoke(state["messages"] + [system_instruction])
-    print (result.content)
-    #return {"messages": [result]}
+    result = llm_with_tools.invoke([system_instruction] + state["messages"])
+    print(result.content)
+    return {"messages": [result]}
 
 def request_order_id(state: State):
     order_id = interrupt({
         "type": "missing_information",
-        "field": "order_id",
         "question": "Please provide your order ID:"
     })
 
     return {
         "messages": [
             HumanMessage(content=f"My order ID is {order_id}")
-        ],
-        "order_id": order_id,
+        ]
     }
 
 def route_order(
@@ -93,7 +109,7 @@ def route_order(
         return "tools"
 
     # Your extraction/classification logic should populate this field
-    if last_message.content.strip().lower() == "not found":
+    if  "not found" in last_message.content.strip().lower():
         return "request_order_id"
 
     return "__end__"
