@@ -10,4 +10,5 @@ dependencies = [
     "pydantic>=2.0.0",
     "langchain-openrouter>=0.2.6",           # for the notebooks/ folder
     "ipykernel>=6.29.0",
+    "psycopg[binary]>=3.3.4",
 ]
