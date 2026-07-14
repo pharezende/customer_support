@@ -13,7 +13,6 @@ graph = build_graph()
 def extract_final_response(result: dict) -> str:
     for message in reversed(result.get("messages", [])):
         content = getattr(message, "content", None)
-
         if content:
             return str(content)
 
@@ -31,11 +30,7 @@ def chat(
             "interrupted": False,
         }
 
-    config = {
-        "configurable": {
-            "thread_id": session["thread_id"]
-        }
-    }
+    config = {"configurable": {"thread_id": session["thread_id"]}}
 
     if session["interrupted"]:
         result = graph.invoke(
@@ -44,11 +39,7 @@ def chat(
         )
     else:
         result = graph.invoke(
-            {
-                "messages": [
-                    HumanMessage(content=message)
-                ]
-            },
+            {"messages": [HumanMessage(content=message)]},
             config=config,
         )
 
@@ -86,7 +77,7 @@ with gr.Blocks(title="Customer Support Agent") as demo:
         ],
         label="Customer Support",
     )
-    
+
     textbox = gr.Textbox(
         placeholder="Ask about your order...",
         label="Message",
@@ -99,7 +90,6 @@ with gr.Blocks(title="Customer Support Agent") as demo:
         additional_inputs=[session],
         additional_outputs=[session],
     )
-
 
 
 if __name__ == "__main__":

@@ -15,11 +15,7 @@ def print_messages(result: dict) -> None:
 def run() -> None:
     graph = build_graph()
 
-    config = {
-        "configurable": {
-            "thread_id": "order-session-1"
-        }
-    }
+    config = {"configurable": {"thread_id": "order-session-1"}}
 
     result = graph.invoke(
         {

@@ -23,7 +23,7 @@ def route_order(
         return "tools"
 
     # Your extraction/classification logic should populate this field
-    if  "not found" in last_message.content.strip().lower():
+    if "not found" in last_message.content.strip().lower():
         return "request_order_id"
 
     return "__end__"

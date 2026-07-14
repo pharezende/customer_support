@@ -3,6 +3,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 from .state import State
 
+
 def create_classify_operation_node(llm: BaseChatModel):
     def classify_operation(state: State):
         system_instruction = SystemMessage(
@@ -17,11 +18,10 @@ def create_classify_operation_node(llm: BaseChatModel):
             [system_instruction] + [state["messages"][-1]],
         )
 
-        return {
-            "operation": result.content.strip().lower()
-        }
+        return {"operation": result.content.strip().lower()}
 
     return classify_operation
+
 
 def create_handle_order_node(llm_with_tools: BaseChatModel):
     def handle_order(state: State):
@@ -36,24 +36,16 @@ def create_handle_order_node(llm_with_tools: BaseChatModel):
             )
         )
 
-        result = llm_with_tools.invoke(
-            [system_instruction] + state["messages"]
-        )
+        result = llm_with_tools.invoke([system_instruction] + state["messages"])
 
-        return {
-            "messages": [result]
-        }
+        return {"messages": [result]}
 
     return handle_order
 
-def request_order_id(state: State):
-    order_id = interrupt({
-        "type": "missing_information",
-        "question": "Please provide your order ID:"
-    })
 
-    return {
-        "messages": [
-            HumanMessage(content=f"My order ID is {order_id}")
-        ]
-    }
+def request_order_id(state: State):
+    order_id = interrupt(
+        {"type": "missing_information", "question": "Please provide your order ID:"}
+    )
+
+    return {"messages": [HumanMessage(content=f"My order ID is {order_id}")]}

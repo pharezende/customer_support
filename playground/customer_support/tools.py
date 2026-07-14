@@ -31,9 +31,7 @@ def get_order(order_id: str) -> str:
 
     product, brand, status = order
 
-    return (
-        f"Order {order_id}: product={product}, "
-        f"brand={brand}, status={status}."
-    )
+    return f"Order {order_id}: product={product}, " f"brand={brand}, status={status}."
+
 
 tools = [get_order]

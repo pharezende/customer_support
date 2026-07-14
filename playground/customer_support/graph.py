@@ -51,6 +51,4 @@ def build_graph():
     builder.add_edge("tools", "order")
     builder.add_edge("request_order_id", "order")
 
-    return builder.compile(
-        checkpointer=InMemorySaver()
-    )
+    return builder.compile(checkpointer=InMemorySaver())
