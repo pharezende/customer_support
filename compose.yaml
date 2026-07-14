@@ -8,11 +8,11 @@ services:
       DATABASE_URL: postgresql://support:support123@postgres:5432/customer_support
     env_file:
       - .env
+    ports:
+      - "7860:7860"
     depends_on:
       postgres:
         condition: service_healthy
-    stdin_open: true
-    tty: true
 
   postgres:
     image: postgres:17

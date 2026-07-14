@@ -19,4 +19,6 @@ COPY playground ./playground
 
 WORKDIR /app/playground
 
-CMD ["/app/.venv/bin/python", "-m", "customer_support.main"]
+EXPOSE 7860
+
+CMD ["/app/.venv/bin/python", "-m", "customer_support.ui"]
